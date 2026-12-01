@@ -8,8 +8,8 @@ INSTRUÇÕES
 - Ao terminar, salve como  prova_p1_SEUNOME.py  e envie o arquivo.
 """
 
-NOME = "__________________________"       # preencha com seu nome completo
-MATRICULA = "__________________________"  # preencha com sua matrícula
+NOME = "Pablo Rian Borges Fernandes"       # preencha com seu nome completo
+MATRICULA = "2026211790171"  # preencha com sua matrícula
 
 
 # ---------------------------------------------------------------------------
@@ -21,7 +21,16 @@ MATRICULA = "__________________________"  # preencha com sua matrícula
 # ---------------------------------------------------------------------------
 
 resposta_1 = """
-Escreva sua resposta aqui, substituindo este texto.
+Uma lista guarda valores em ordem e você acessa cada item pela posição (índice, começando do 0). Um dicionário guarda pares de chave e valor e você acessa pelo nome da chave.
+
+Uso lista quando quero guardar uma sequência de coisas, como uma fila de tarefas ou notas de uma prova. Uso dicionário quando quero guardar informações identificadas por nome, como dados de um cadastro (nome, curso, matrícula).
+
+Exemplo:
+frutas = ["maçã", "banana", "uva"]
+print(frutas[0])  # acessa o primeiro item: "maçã"
+
+aluno = {"nome": "Lucas", "curso": "Sistemas para Internet"}
+print(aluno["nome"])  # acessa pelo nome da chave: "Lucas"
 """
 
 
@@ -53,9 +62,19 @@ Escreva sua resposta aqui, substituindo este texto.
 # ---------------------------------------------------------------------------
 
 def alunos_aprovados(alunos, media_minima=6.0):
-    # Escreva sua solução aqui, substituindo a linha abaixo.
-    pass
+    aprovados = []
 
+    for aluno in alunos:
+        notas = aluno["notas"]
+        if len(notas) == 0:
+            continue
+
+        media = sum(notas) / len(notas)
+        if media >= media_minima:
+            aprovados.append(aluno["nome"])
+
+    aprovados.sort()
+    return aprovados
 
 # ---------------------------------------------------------------------------
 # TESTES (não altere esta parte)
